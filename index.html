@@ -7,84 +7,102 @@
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#080d18;
-color:white;
-font-family:tahoma,Arial;
-padding:20px;
+margin:0;padding:20px;
+background:#080d18;color:white;
+font-family:tahoma,Arial
 }
-header{
+header,.card{
 background:#111c30;
-padding:22px;
+border:1px solid #24466b;
 border-radius:16px;
-text-align:center;
-border:1px solid #087cff;
+padding:20px;margin-bottom:15px
 }
-h1{color:#24a5ff;font-size:23px}
-p{color:#aabbd1}
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-margin-top:20px;
+header{text-align:center;border-color:#087cff}
+h1{color:#27aaff}
+h3{color:#35aaff}
+input{
+width:100%;padding:13px;
+margin:8px 0;border-radius:9px;
+border:1px solid #34516e;
+background:#080d18;color:white
 }
-.card{
-background:#111c30;
-padding:20px;
-border-radius:14px;
-border:1px solid #263d5c;
-}
-.card h3{color:#35aaff}
-.number{font-size:25px;font-weight:bold}
 button{
-width:100%;
-padding:15px;
-margin-top:20px;
-background:#087cff;
-color:white;
-border:0;
-border-radius:10px;
-font-size:16px;
+padding:12px;width:100%;
+background:#087cff;color:white;
+border:0;border-radius:9px;
+margin-top:8px;font-size:15px
 }
-footer{text-align:center;margin-top:30px;color:#71849e}
+.number{font-size:26px;font-weight:bold}
+.item{
+padding:12px;border-bottom:1px solid #34516e
+}
 </style>
 </head>
 <body>
 
 <header>
 <h1>ARSHIA VPN</h1>
-<p>ENAYATI • ADMIN PANEL</p>
+<p>ENAYATI | ADMIN PANEL</p>
 </header>
 
-<div class="grid">
 <div class="card">
-<h3>کاربران</h3>
-<div class="number">0</div>
-</div>
-
-<div class="card">
-<h3>اشتراک‌ها</h3>
-<div class="number">0</div>
+<h3>آمار پنل آزمایشی</h3>
+تعداد کاربران:
+<div class="number" id="users">0</div>
+تعداد سفارش‌ها:
+<div class="number" id="orders">0</div>
 </div>
 
 <div class="card">
-<h3>سفارش‌ها</h3>
-<div class="number">0</div>
+<h3>ثبت کاربر آزمایشی</h3>
+<input id="username" placeholder="نام کاربر آزمایشی">
+<button onclick="addUser()">ثبت کاربر</button>
 </div>
 
 <div class="card">
-<h3>وضعیت سرویس</h3>
-<div class="number">آزمایشی</div>
-</div>
+<h3>فهرست کاربران</h3>
+<div id="userList">هنوز کاربری ثبت نشده</div>
 </div>
 
-<button onclick="alert('ARSHIA VPN - Demo Panel')">
-ورود به پنل
-</button>
+<div class="card">
+<h3>سفارش آزمایشی</h3>
+<input id="orderName" placeholder="نام سفارش">
+<button onclick="addOrder()">ثبت سفارش</button>
+<div id="orderList"></div>
+</div>
 
-<footer>
-ARSHIA VPN ENAYATI © 2026
-</footer>
+<script>
+let users=[];
+let orders=[];
+
+function update(){
+document.getElementById("users").textContent=users.length;
+document.getElementById("orders").textContent=orders.length;
+
+document.getElementById("userList").innerHTML=
+users.map((u,i)=>`<div class="item">${i+1}. ${u}</div>`).join("") || "هنوز کاربری ثبت نشده";
+
+document.getElementById("orderList").innerHTML=
+orders.map((o,i)=>`<div class="item">${i+1}. ${o}</div>`).join("");
+}
+
+function addUser(){
+let name=document.getElementById("username").value.trim();
+if(!name)return alert("نام را وارد کن");
+users.push(name);
+document.getElementById("username").value="";
+update();
+}
+
+function addOrder(){
+let name=document.getElementById("orderName").value.trim();
+if(!name)return alert("نام سفارش را وارد کن");
+orders.push(name);
+document.getElementById("orderName").value="";
+update();
+}
+update();
+</script>
 
 </body>
 </html>
